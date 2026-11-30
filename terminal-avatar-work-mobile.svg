@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="460" height="730" viewBox="0 0 460 730" role="img" aria-labelledby="title desc">
-<title id="title">ASCII avatar and public GitHub stats</title>
-<desc id="desc">Terminal-style card with an ASCII portrait, public repository statistics and languages.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="773" viewBox="0 0 460 773" role="img" aria-labelledby="title desc">
+<title id="title">ASCII avatar and GitHub profile</title>
+<desc id="desc">Terminal-style card with an ASCII portrait, selected engineering work, tools, and public GitHub statistics.</desc>
 <style>
   :root{--panel:#f2f5f8;--border:#d9e1e9;--ink:#263441;--portrait:#2d3b49;--label:#8e3b24;--value:#194975;--muted:#50677a;--line:#a0b1c3;--cursor:#256a83}
   .night{display:none}
@@ -13,7 +13,7 @@
   @keyframes blink{50%{opacity:.22}}
   @media (prefers-reduced-motion:reduce){.caret{animation:none}}
 </style>
-<rect x=".5" y=".5" width="459" height="729" rx="12" fill="var(--panel)" stroke="var(--border)"/>
+<rect x=".5" y=".5" width="459" height="772" rx="12" fill="var(--panel)" stroke="var(--border)"/>
 <g font-family="ui-monospace,SFMono-Regular,Consolas,Liberation Mono,monospace" font-size="11.85" fill="var(--portrait)" xml:space="preserve" aria-hidden="true">
 <g class="day">
 <text x="46.40" y="27.00" textLength="367.2" lengthAdjust="spacingAndGlyphs">ic+cC1CCL=80@G=:ccii;+++====+;;;c;c7ccIG%%%%%G%G</text>
@@ -126,26 +126,34 @@
 </g><g font-family="ui-monospace,SFMono-Regular,Consolas,Liberation Mono,monospace" font-size="16" xml:space="preserve">
 <text x="26" y="431" fill="var(--ink)" font-size="20" font-weight="600">$ gh profile</text>
 <rect class="caret" x="177" y="417" width="8" height="17" rx="1" fill="var(--cursor)"/>
-<text x="26" y="473" fill="var(--muted)">Public stats</text>
-<path d="M 156.68 468 H 433" stroke="var(--line)" opacity=".62"/>
-<text x="26" y="507" fill="var(--label)">Public repos</text>
-<path d="M 154.68 503 H 409.36" stroke="var(--line)" opacity=".8" stroke-dasharray="1 7" stroke-linecap="round"/>
-<text x="433" y="507" text-anchor="end" fill="var(--value)">5</text>
-<text x="26" y="532" fill="var(--label)">Stars earned</text>
-<path d="M 154.68 528 H 409.36" stroke="var(--line)" opacity=".8" stroke-dasharray="1 7" stroke-linecap="round"/>
-<text x="433" y="532" text-anchor="end" fill="var(--value)">2</text>
-<text x="26" y="557" fill="var(--label)">Followers</text>
-<path d="M 125.76 553 H 409.36" stroke="var(--line)" opacity=".8" stroke-dasharray="1 7" stroke-linecap="round"/>
-<text x="433" y="557" text-anchor="end" fill="var(--value)">5</text>
-<text x="26" y="582" fill="var(--label)">Following</text>
-<path d="M 125.76 578 H 409.36" stroke="var(--line)" opacity=".8" stroke-dasharray="1 7" stroke-linecap="round"/>
-<text x="433" y="582" text-anchor="end" fill="var(--value)">4</text>
-<text x="26" y="607" fill="var(--label)">Joined</text>
-<path d="M 96.84 603 H 341.88" stroke="var(--line)" opacity=".8" stroke-dasharray="1 7" stroke-linecap="round"/>
-<text x="433" y="607" text-anchor="end" fill="var(--value)">Jan 2024</text>
-<text x="26" y="654" fill="var(--muted)">Code</text>
-<path d="M 79.56 649 H 433" stroke="var(--line)" opacity=".62"/>
-<text x="26" y="688" fill="var(--label)">Languages</text>
-<path d="M 125.76 684 H 235.84" stroke="var(--line)" opacity=".8" stroke-dasharray="1 7" stroke-linecap="round"/>
-<text x="433" y="688" text-anchor="end" fill="var(--value)">Python · C++ · HTML</text>
+<text x="26" y="465" fill="var(--muted)">Selected work</text>
+<path d="M 166.32 460 H 433" stroke="var(--line)" opacity=".62"/>
+<text x="26" y="494" fill="var(--label)">UAV-UGV</text>
+<path d="M 106.48 490 H 216.56" stroke="var(--line)" opacity=".8" stroke-dasharray="1 7" stroke-linecap="round"/>
+<text x="433" y="494" text-anchor="end" fill="var(--value)">ROS 2 · RGB-D mapping</text>
+<text x="26" y="516" fill="var(--label)">Policy eval</text>
+<path d="M 145.04 512 H 206.92" stroke="var(--line)" opacity=".8" stroke-dasharray="1 7" stroke-linecap="round"/>
+<text x="433" y="516" text-anchor="end" fill="var(--value)">ACT · Diffusion Policy</text>
+<text x="26" y="538" fill="var(--label)">Robot QA</text>
+<path d="M 116.12 534 H 187.64" stroke="var(--line)" opacity=".8" stroke-dasharray="1 7" stroke-linecap="round"/>
+<text x="433" y="538" text-anchor="end" fill="var(--value)">Data collection · Teleop</text>
+<text x="26" y="575" fill="var(--muted)">Stack</text>
+<path d="M 89.20 570 H 433" stroke="var(--line)" opacity=".62"/>
+<text x="26" y="604" fill="var(--label)">Languages</text>
+<path d="M 125.76 600 H 235.84" stroke="var(--line)" opacity=".8" stroke-dasharray="1 7" stroke-linecap="round"/>
+<text x="433" y="604" text-anchor="end" fill="var(--value)">C++ · Python · Java</text>
+<text x="26" y="626" fill="var(--label)">Environment</text>
+<path d="M 145.04 622 H 284.04" stroke="var(--line)" opacity=".8" stroke-dasharray="1 7" stroke-linecap="round"/>
+<text x="433" y="626" text-anchor="end" fill="var(--value)">Linux · Docker</text>
+<text x="26" y="663" fill="var(--muted)">Public stats</text>
+<path d="M 156.68 658 H 433" stroke="var(--line)" opacity=".62"/>
+<text x="26" y="692" fill="var(--label)">Repos / Stars</text>
+<path d="M 164.32 688 H 370.80" stroke="var(--line)" opacity=".8" stroke-dasharray="1 7" stroke-linecap="round"/>
+<text x="433" y="692" text-anchor="end" fill="var(--value)">5 / 2</text>
+<text x="26" y="714" fill="var(--label)">Followers / Following</text>
+<path d="M 241.44 710 H 370.80" stroke="var(--line)" opacity=".8" stroke-dasharray="1 7" stroke-linecap="round"/>
+<text x="433" y="714" text-anchor="end" fill="var(--value)">5 / 4</text>
+<text x="26" y="736" fill="var(--label)">Joined</text>
+<path d="M 96.84 732 H 341.88" stroke="var(--line)" opacity=".8" stroke-dasharray="1 7" stroke-linecap="round"/>
+<text x="433" y="736" text-anchor="end" fill="var(--value)">Jan 2024</text>
 </g></svg>

@@ -162,12 +162,12 @@ cc+,I8%%%%icIc=:-==c:==:88CCC8C%8%%888%Cc.cCICIC
   </div>
   <div class="panel">
     <h1>$ gh profile<span class="caret" aria-hidden="true"></span></h1>
-    <h2>Public stats</h2><dl><div class="stat"><dt>Public repos</dt><dd id="repos">5</dd></div>
-<div class="stat"><dt>Stars earned</dt><dd id="stars">2</dd></div>
-<div class="stat"><dt>Followers</dt><dd id="followers">5</dd></div>
-<div class="stat"><dt>Following</dt><dd id="following">4</dd></div>
+    <h2>Selected work</h2><dl><div class="stat"><dt>UAV-UGV</dt><dd id="uav-ugv">ROS 2 · RGB-D mapping</dd></div>
+<div class="stat"><dt>Policy eval</dt><dd id="policy-eval">ACT · Diffusion Policy</dd></div>
+<div class="stat"><dt>Robot QA</dt><dd id="robot-qa">Data collection · Teleop</dd></div></dl><h2>Stack</h2><dl><div class="stat"><dt>Languages</dt><dd id="languages">C++ · Python · Java</dd></div>
+<div class="stat"><dt>Environment</dt><dd id="environment">Linux · Docker</dd></div></dl><h2>Public stats</h2><dl><div class="stat"><dt>Repos / Stars</dt><dd id="repo-stars">5 / 2</dd></div>
+<div class="stat"><dt>Followers / Following</dt><dd id="social">5 / 4</dd></div>
 <div class="stat"><dt>Joined</dt><dd id="joined">Jan 2024</dd></div></dl>
-    <h2>Code</h2><dl><div class="stat"><dt>Languages</dt><dd id="languages">Python · C++ · HTML</dd></div></dl>
   </div>
 </div>
 <div class="actions">
@@ -215,10 +215,8 @@ refresh.addEventListener("click", async () => {
   try {
     const [user, stars] = await Promise.all([publicData(api), repositoryStars()]);
     const values = {
-      repos: formatter.format(user.public_repos),
-      followers: formatter.format(user.followers),
-      following: formatter.format(user.following),
-      stars: formatter.format(stars),
+      "repo-stars": formatter.format(user.public_repos) + " / " + formatter.format(stars),
+      social: formatter.format(user.followers) + " / " + formatter.format(user.following),
       joined: joinedFormatter.format(Date.parse(user.created_at))
     };
     for (const [id, value] of Object.entries(values)) document.getElementById(id).textContent = value;
