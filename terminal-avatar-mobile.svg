@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="444" height="697" viewBox="0 0 444 697" role="img" aria-labelledby="title desc">
+<title id="title">ASCII avatar and public GitHub stats</title>
+<desc id="desc">Terminal-style card with an ASCII portrait, public repository statistics and languages.</desc>
+<style>
+  :root{--panel:#f2f5f8;--border:#d9e1e9;--ink:#263441;--portrait:#2d3b49;--label:#8e3b24;--value:#194975;--muted:#50677a;--line:#a0b1c3;--cursor:#256a83}
+  .night{display:none}
+  @media (prefers-color-scheme:dark){
+    :root{--panel:#131b23;--border:#303d49;--ink:#dce8f2;--portrait:#bed5e3;--label:#f1a68b;--value:#a8d9ff;--muted:#a2b5c6;--line:#556b7f;--cursor:#88d1e8}
+    .day{display:none}
+    .night{display:inline}
+  }
+  .caret{animation:blink 1.3s step-end infinite}
+  @keyframes blink{50%{opacity:.22}}
+  @media (prefers-reduced-motion:reduce){.caret{animation:none}}
+</style>
+<rect x=".5" y=".5" width="443" height="696" rx="12" fill="var(--panel)" stroke="var(--border)"/>
+<g font-family="ui-monospace,SFMono-Regular,Consolas,Liberation Mono,monospace" font-size="12.58" fill="var(--portrait)" xml:space="preserve" aria-hidden="true">
+<g class="day">
+<text x="63.45" y="25.00">    :;:.C@#i. ,.,.....  .......,..:=ii    </text>
+<text x="63.45" y="37.65">  ;;;:,i##;  .,..     ....   ..... ,,,,.  </text>
+<text x="63.45" y="50.30"> ;;;::.@#C   .,          ....         .   </text>
+<text x="63.45" y="62.95">;:::::,@0f  ...      ....               :f</text>
+<text x="63.45" y="75.60">+=+;i;:%#C  .     .,,                 :tCt</text>
+<text x="63.45" y="88.25">==L=;,:+=ii+,  .:,.                 ;CCfLL</text>
+<text x="63.45" y="100.90">LLf:,==;=LLCG::,                 .;C00@fL=</text>
+<text x="63.45" y="113.55">L%i.;;=L;++=@@00C=;.         .,:i=LC08@fL=</text>
+<text x="63.45" y="126.20">CC:.;;;L=;:++@0GG#0880@CC@@@@@=::i=+=##CL=</text>
+<text x="63.45" y="138.85">@@+,;ii+==..=G#G@@#G00Lf#@CCCti;:i%@%0#@f=</text>
+<text x="63.45" y="151.50">@@%:;+iiC++=f8G@@@#@#f.CCL:=i;i;::C@L#fft=</text>
+<text x="63.45" y="164.15">@@@,i=+iC=C@@00@@@@@#,;;i;,=,,:,..,+=8CftL</text>
+<text x="63.45" y="176.80">@@0f+==+Cf0#i0#G@G@@#.:,;,:;...,,...,##t%C</text>
+<text x="63.45" y="189.45">@C0#CCf=@C80;0#G@G#@@i..;.,,.,,.    .%0CCC</text>
+<text x="63.45" y="202.10">@@#0#@CC#C0#i8#@@##@#,. : .,.,,..:,,.C0@@C</text>
+<text x="63.45" y="214.75">@@@0@#@@@%#@@80@###@#, .:...   .  ., @8##@</text>
+<text x="63.45" y="227.40">@@@G0#0##@G#000@0##G#:  ,...      ..,0C,  </text>
+<text x="63.45" y="240.05">@@G#####80C0800@##0@0= ....  ,:+==L;CGi. .</text>
+<text x="63.45" y="252.70">@@######00#@####@#0##@.....  ......,0L+;:.</text>
+<text x="63.45" y="265.35">@@######0#0@@#G0@##0@0=....    .,;,+80@%%+</text>
+<text x="63.45" y="278.00">@G###########@@####0##0%..         0888888</text>
+<text x="63.45" y="290.65">@G#######0###0@@0###0@#0C;        :8888888</text>
+<text x="63.45" y="303.30">@G#######00###0@C######000f,   ...@8888880</text>
+<text x="63.45" y="315.95">@@########0###00#@@###@#0000@=+L%#88888880</text>
+<text x="63.45" y="328.60">@@G######0#0#000###@C@###0#@C@C#0880@@@#00</text>
+<text x="63.45" y="341.25"> @@######00###000#####C@##0#%%C@##880@CC% </text>
+<text x="63.45" y="353.90">  @G####0000###000#####0@C@@CGG@#0#08#GC  </text>
+<text x="63.45" y="366.55">    ###000008####000####00#CC@@G@@#@@t    </text>
+</g>
+<g class="night">
+<text x="63.45" y="25.00">    %%%@&quot;``c@@@SX@@@@@@O@@@@@@@%@@ui={    </text>
+<text x="63.45" y="37.65">  Yu%%%]``xOO@%@@O@@OO@@@@@@@@@@@@@%%@@@  </text>
+<text x="63.45" y="50.30"> s7%%%@``-@OO@X@O@@OOOO0@@@@@00OOOOOO@@@@ </text>
+<text x="63.45" y="62.95">s%%%%%%&#x27; &quot;8@@@@OOO000US@@880000OOOOOOOOOF&quot;</text>
+<text x="63.45" y="75.60">&lt;&lt;&gt;x77%&quot;`-8@@OO00O@S@@88888000000OOO0OF&quot;!|</text>
+<text x="63.45" y="88.25">ii//uX%(/=7?%00@%%@88888888880000080Y`&#x27;!//</text>
+<text x="63.45" y="100.90">//!J%ii%i//.`T%@88888888888888880U7-` &#x27;!/i</text>
+<text x="63.45" y="113.55">|!?S%Y/)%[?i&#x27;`  &#x27;&quot;YU088888888UF%xi|.  `!/i</text>
+<text x="63.45" y="126.20">!-%SL77/(}%iv` ```   ``!&#x27;```.&#x27;i%%}iii``!/i</text>
+<text x="63.45" y="138.85">.&#x27;[X%xxiiiSSi```&#x27;&#x27;`` `/!``.!!/{%%{!&#x27;&quot;``&#x27;!i</text>
+<text x="63.45" y="151.50">&#x27;&#x27;!%7[{{!&gt;//&quot; ```&#x27;`&#x27;`!@&quot;!i%({%{%%%,`/`&quot;!~i</text>
+<text x="63.45" y="164.15">&#x27;``%{i{{!(&#x27;&#x27;&#x27;```&#x27;``&#x27;`Z%xv{kiX%%XSS%ii &#x27;!|/</text>
+<text x="63.45" y="176.80">&#x27;&#x27; !i/i[-| `[ ``&#x27;``&#x27;`Z%%}Z%%SXSXX@@@X``&quot;!!</text>
+<text x="63.45" y="189.45">&#x27;&#x27; `&#x27;!&quot;i&#x27;!  { ``&#x27;``&#x27;&#x27;}@@%@k%@Xk@@OOO@&quot;`-!!</text>
+<text x="63.45" y="202.10">&#x27;&#x27;` `&#x27;&#x27;!`&#x27; `{ ``&#x27;``&#x27;`%S@%@@U@X%@X%X%@&quot; &#x27;&#x27;,</text>
+<text x="63.45" y="214.75">&#x27;&#x27;&#x27; &#x27;``&#x27;`!``&#x27;  &#x27;`````%@@%@@@OO@@@0S%O` ```</text>
+<text x="63.45" y="227.40">&#x27;``` ````&#x27;``   &#x27;`````%O@%@Z@O000O@@@F`!@O8</text>
+<text x="63.45" y="240.05">&#x27;```````  &#x27;    &#x27;`` &#x27;`i@@S@U@O%T[i/&quot;%&quot;`}@O@</text>
+<text x="63.45" y="252.70">&#x27;``````` ``.`````` ```@@@UZ@@@@@Z@@S &quot;?C%@</text>
+<text x="63.45" y="265.35">&#x27;``````` ` ```` &#x27;`` &#x27; &quot;U@@@OOOO@%u%( `&#x27;&quot;&quot;?</text>
+<text x="63.45" y="278.00">`````````````&#x27;````` ```!S@OOOOO@@@O       </text>
+<text x="63.45" y="290.65">````````` ````&#x27;. ``` `` &#x27;%@OOOOOOOF       </text>
+<text x="63.45" y="303.30">`````````` ``` `-``````   &quot;%@O@@@@`       </text>
+<text x="63.45" y="315.95">`````````` ``` ``&#x27;-`````  ``&#x27;i[&quot;&quot;`        </text>
+<text x="63.45" y="328.60">````````` ````` ````-.``` `-!.&#x27;`    &#x27;-.`  </text>
+<text x="63.45" y="341.25"> ````````  ```   `````&#x27;.`` `&quot;~-&#x27;``   `.,! </text>
+<text x="63.45" y="353.90">  `````` `  ````  ````` `-.`.``&#x27;```  ``!  </text>
+<text x="63.45" y="366.55">    ````     ````  `````` `&#x27;-````&#x27;`&#x27;.!    </text>
+</g>
+</g><g font-family="ui-monospace,SFMono-Regular,Consolas,Liberation Mono,monospace" font-size="16" xml:space="preserve">
+<text x="26" y="402" fill="var(--ink)" font-size="20" font-weight="600">$ gh profile</text>
+<rect class="caret" x="177" y="388" width="8" height="17" rx="1" fill="var(--cursor)"/>
+<text x="26" y="444" fill="var(--muted)">Public stats</text>
+<path d="M 156.68 439 H 417" stroke="var(--line)" opacity=".62"/>
+<text x="26" y="478" fill="var(--label)">Public repos</text>
+<path d="M 154.68 474 H 393.36" stroke="var(--line)" opacity=".8" stroke-dasharray="1 7" stroke-linecap="round"/>
+<text x="417" y="478" text-anchor="end" fill="var(--value)">5</text>
+<text x="26" y="503" fill="var(--label)">Stars earned</text>
+<path d="M 154.68 499 H 393.36" stroke="var(--line)" opacity=".8" stroke-dasharray="1 7" stroke-linecap="round"/>
+<text x="417" y="503" text-anchor="end" fill="var(--value)">2</text>
+<text x="26" y="528" fill="var(--label)">Followers</text>
+<path d="M 125.76 524 H 393.36" stroke="var(--line)" opacity=".8" stroke-dasharray="1 7" stroke-linecap="round"/>
+<text x="417" y="528" text-anchor="end" fill="var(--value)">5</text>
+<text x="26" y="553" fill="var(--label)">Following</text>
+<path d="M 125.76 549 H 393.36" stroke="var(--line)" opacity=".8" stroke-dasharray="1 7" stroke-linecap="round"/>
+<text x="417" y="553" text-anchor="end" fill="var(--value)">4</text>
+<text x="26" y="578" fill="var(--label)">Joined</text>
+<path d="M 96.84 574 H 325.88" stroke="var(--line)" opacity=".8" stroke-dasharray="1 7" stroke-linecap="round"/>
+<text x="417" y="578" text-anchor="end" fill="var(--value)">Jan 2024</text>
+<text x="26" y="625" fill="var(--muted)">Code</text>
+<path d="M 79.56 620 H 417" stroke="var(--line)" opacity=".62"/>
+<text x="26" y="659" fill="var(--label)">Languages</text>
+<path d="M 125.76 655 H 219.84" stroke="var(--line)" opacity=".8" stroke-dasharray="1 7" stroke-linecap="round"/>
+<text x="417" y="659" text-anchor="end" fill="var(--value)">Python · C++ · HTML</text>
+</g></svg>

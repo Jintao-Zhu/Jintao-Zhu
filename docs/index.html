@@ -1,271 +1,186 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080b0e">
-  <title>Robot sculpture</title>
-  <style>
-    :root {
-      color-scheme: dark;
-      color: #e6edef;
-      background: #080b0e;
-      font-family: system-ui, sans-serif;
-    }
-    * { box-sizing: border-box; }
-    body { margin: 0; }
-    main {
-      display: grid;
-      grid-template-rows: minmax(0, 1fr) auto;
-      min-height: 360px;
-      height: 100svh;
-      background: radial-gradient(ellipse at 49% 44%, #18232a 0%, #0c1217 53%, #080b0e 86%);
-    }
-    canvas {
-      display: block;
-      width: 100%;
-      height: 100%;
-      min-height: 0;
-      touch-action: none;
-      cursor: grab;
-    }
-    canvas:active { cursor: grabbing; }
-    :focus-visible { outline: 2px solid #a0e0f7; outline-offset: -4px; }
-    footer {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px 16px;
-      padding: 0 16px max(24px, env(safe-area-inset-bottom));
-    }
-    footer p { margin: 0; color: #aab8be; font-size: 13px; }
-    .actions { display: flex; gap: 8px; }
-    button {
-      display: grid;
-      place-items: center;
-      width: 44px;
-      height: 44px;
-      padding: 0;
-      border: 1px solid #36434a;
-      border-radius: 50%;
-      background: #131b20;
-      color: #d7e2e8;
-      font: 19px/1 system-ui, sans-serif;
-      cursor: pointer;
-    }
-    button:hover { background: #233039; }
-    button:disabled { opacity: .5; cursor: default; }
-    @media (max-width: 420px) {
-      footer { padding-bottom: max(16px, env(safe-area-inset-bottom)); }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitHub terminal card</title>
+<style>
+:root{color-scheme:light dark;--panel:#f2f5f8;--border:#d9e1e9;--ink:#263441;--portrait:#2d3b49;--label:#8e3b24;--value:#194975;--muted:#50677a;--line:#a0b1c3;--cursor:#256a83;--outer:#fff;font:16px ui-monospace,SFMono-Regular,Consolas,Liberation Mono,monospace}
+:root[data-theme="dark"]{--panel:#131b23;--border:#303d49;--ink:#dce8f2;--portrait:#bed5e3;--label:#f1a68b;--value:#a8d9ff;--muted:#a2b5c6;--line:#556b7f;--cursor:#88d1e8;--outer:#0d1117;color-scheme:dark}
+:root[data-theme="light"]{color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--panel:#131b23;--border:#303d49;--ink:#dce8f2;--portrait:#bed5e3;--label:#f1a68b;--value:#a8d9ff;--muted:#a2b5c6;--line:#556b7f;--cursor:#88d1e8;--outer:#0d1117}}
+*{box-sizing:border-box}
+body{min-height:100svh;margin:0;display:grid;place-items:center;padding:20px;background:var(--outer);color:var(--ink)}
+main{width:min(100%,904px)}
+.card{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1fr);align-items:center;gap:22px;padding:24px 30px 24px 25px;border:1px solid var(--border);border-radius:12px;background:var(--panel)}
+.portrait{justify-self:center;color:var(--portrait)}
+pre{margin:0;font:12.58px/12.65px ui-monospace,SFMono-Regular,Consolas,Liberation Mono,monospace}
+.night{display:none}
+:root[data-theme="dark"] .day{display:none}
+:root[data-theme="dark"] .night{display:block}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .day{display:none}
+  :root:not([data-theme="light"]) .night{display:block}
+}
+h1{margin:0 0 20px;font-size:20px;font-weight:600}
+h2{display:flex;align-items:center;gap:13px;margin:0 0 12px;color:var(--muted);font-size:16px;font-weight:400}
+h2::after{content:"";flex:1;border-top:1px solid var(--line);opacity:.62}
+.caret{display:inline-block;height:.85em;width:.42em;margin-left:.2em;background:var(--cursor);animation:blink 1.3s step-end infinite}
+@keyframes blink{50%{opacity:.22}}
+@media(prefers-reduced-motion:reduce){.caret{animation:none}}
+dl{display:grid;gap:6px;margin:0 0 24px}
+dl:last-child{margin-bottom:0}
+.stat{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:10px}
+dt{display:flex;align-items:baseline;gap:10px;color:var(--label)}
+dt::after{content:"";flex:1;min-width:0;border-bottom:1px dotted var(--line);transform:translateY(-.18em)}
+dd{margin:0;color:var(--value);text-align:right}
+.actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:12px}
+button,select{min-height:44px;padding:0 12px;border:1px solid var(--border);border-radius:7px;background:var(--panel);color:var(--ink);font:inherit;font-size:13px;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+a,output{color:var(--muted);font-size:13px}
+:focus-visible{outline:2px solid var(--cursor);outline-offset:2px}
+@media(max-width:730px){
+  .card{grid-template-columns:1fr;gap:27px;padding:24px}
+  .portrait{max-width:100%;overflow:hidden}
+  .panel{width:100%;max-width:430px;justify-self:center}
+}
+@media(max-width:430px){
+  body{padding:10px}
+  .card{padding:20px 12px;font-size:12px}
+  pre{font-size:clamp(10px,3vw,12.58px);line-height:.96}
+  .stat{gap:6px}
+}
+</style>
 </head>
-<body>
-  <main>
-    <canvas id="sculpture" tabindex="0" role="img" aria-label="Interactive robot point-cloud sculpture" aria-describedby="help"></canvas>
-    <footer>
-      <p id="help">Drag or use arrow keys to orbit · Tap or press space to pulse</p>
-      <div class="actions">
-        <button id="reset" type="button" aria-label="Reset view" title="Reset view">↺</button>
-        <button id="motion" type="button" aria-label="Pause idle motion" title="Pause idle motion">Ⅱ</button>
-      </div>
-    </footer>
-  </main>
-  <script type="module">
-    import { buildRobot, channels } from "./robot-model.js";
+<body><main>
+<div class="card">
+  <div class="portrait" role="img" aria-label="ASCII portrait made from the profile avatar">
+    <pre class="day" aria-hidden="true">    :;:.C@#i. ,.,.....  .......,..:=ii    
+  ;;;:,i##;  .,..     ....   ..... ,,,,.  
+ ;;;::.@#C   .,          ....         .   
+;:::::,@0f  ...      ....               :f
++=+;i;:%#C  .     .,,                 :tCt
+==L=;,:+=ii+,  .:,.                 ;CCfLL
+LLf:,==;=LLCG::,                 .;C00@fL=
+L%i.;;=L;++=@@00C=;.         .,:i=LC08@fL=
+CC:.;;;L=;:++@0GG#0880@CC@@@@@=::i=+=##CL=
+@@+,;ii+==..=G#G@@#G00Lf#@CCCti;:i%@%0#@f=
+@@%:;+iiC++=f8G@@@#@#f.CCL:=i;i;::C@L#fft=
+@@@,i=+iC=C@@00@@@@@#,;;i;,=,,:,..,+=8CftL
+@@0f+==+Cf0#i0#G@G@@#.:,;,:;...,,...,##t%C
+@C0#CCf=@C80;0#G@G#@@i..;.,,.,,.    .%0CCC
+@@#0#@CC#C0#i8#@@##@#,. : .,.,,..:,,.C0@@C
+@@@0@#@@@%#@@80@###@#, .:...   .  ., @8##@
+@@@G0#0##@G#000@0##G#:  ,...      ..,0C,  
+@@G#####80C0800@##0@0= ....  ,:+==L;CGi. .
+@@######00#@####@#0##@.....  ......,0L+;:.
+@@######0#0@@#G0@##0@0=....    .,;,+80@%%+
+@G###########@@####0##0%..         0888888
+@G#######0###0@@0###0@#0C;        :8888888
+@G#######00###0@C######000f,   ...@8888880
+@@########0###00#@@###@#0000@=+L%#88888880
+@@G######0#0#000###@C@###0#@C@C#0880@@@#00
+ @@######00###000#####C@##0#%%C@##880@CC% 
+  @G####0000###000#####0@C@@CGG@#0#08#GC  
+    ###000008####000####00#CC@@G@@#@@t    </pre>
+    <pre class="night" aria-hidden="true">    %%%@&quot;``c@@@SX@@@@@@O@@@@@@@%@@ui={    
+  Yu%%%]``xOO@%@@O@@OO@@@@@@@@@@@@@%%@@@  
+ s7%%%@``-@OO@X@O@@OOOO0@@@@@00OOOOOO@@@@ 
+s%%%%%%&#x27; &quot;8@@@@OOO000US@@880000OOOOOOOOOF&quot;
+&lt;&lt;&gt;x77%&quot;`-8@@OO00O@S@@88888000000OOO0OF&quot;!|
+ii//uX%(/=7?%00@%%@88888888880000080Y`&#x27;!//
+//!J%ii%i//.`T%@88888888888888880U7-` &#x27;!/i
+|!?S%Y/)%[?i&#x27;`  &#x27;&quot;YU088888888UF%xi|.  `!/i
+!-%SL77/(}%iv` ```   ``!&#x27;```.&#x27;i%%}iii``!/i
+.&#x27;[X%xxiiiSSi```&#x27;&#x27;`` `/!``.!!/{%%{!&#x27;&quot;``&#x27;!i
+&#x27;&#x27;!%7[{{!&gt;//&quot; ```&#x27;`&#x27;`!@&quot;!i%({%{%%%,`/`&quot;!~i
+&#x27;``%{i{{!(&#x27;&#x27;&#x27;```&#x27;``&#x27;`Z%xv{kiX%%XSS%ii &#x27;!|/
+&#x27;&#x27; !i/i[-| `[ ``&#x27;``&#x27;`Z%%}Z%%SXSXX@@@X``&quot;!!
+&#x27;&#x27; `&#x27;!&quot;i&#x27;!  { ``&#x27;``&#x27;&#x27;}@@%@k%@Xk@@OOO@&quot;`-!!
+&#x27;&#x27;` `&#x27;&#x27;!`&#x27; `{ ``&#x27;``&#x27;`%S@%@@U@X%@X%X%@&quot; &#x27;&#x27;,
+&#x27;&#x27;&#x27; &#x27;``&#x27;`!``&#x27;  &#x27;`````%@@%@@@OO@@@0S%O` ```
+&#x27;``` ````&#x27;``   &#x27;`````%O@%@Z@O000O@@@F`!@O8
+&#x27;```````  &#x27;    &#x27;`` &#x27;`i@@S@U@O%T[i/&quot;%&quot;`}@O@
+&#x27;``````` ``.`````` ```@@@UZ@@@@@Z@@S &quot;?C%@
+&#x27;``````` ` ```` &#x27;`` &#x27; &quot;U@@@OOOO@%u%( `&#x27;&quot;&quot;?
+`````````````&#x27;````` ```!S@OOOOO@@@O       
+````````` ````&#x27;. ``` `` &#x27;%@OOOOOOOF       
+`````````` ``` `-``````   &quot;%@O@@@@`       
+`````````` ``` ``&#x27;-`````  ``&#x27;i[&quot;&quot;`        
+````````` ````` ````-.``` `-!.&#x27;`    &#x27;-.`  
+ ````````  ```   `````&#x27;.`` `&quot;~-&#x27;``   `.,! 
+  `````` `  ````  ````` `-.`.``&#x27;```  ``!  
+    ````     ````  `````` `&#x27;-````&#x27;`&#x27;.!    </pre>
+  </div>
+  <div class="panel">
+    <h1>$ gh profile<span class="caret" aria-hidden="true"></span></h1>
+    <h2>Public stats</h2><dl><div class="stat"><dt>Public repos</dt><dd id="repos">5</dd></div>
+<div class="stat"><dt>Stars earned</dt><dd id="stars">2</dd></div>
+<div class="stat"><dt>Followers</dt><dd id="followers">5</dd></div>
+<div class="stat"><dt>Following</dt><dd id="following">4</dd></div>
+<div class="stat"><dt>Joined</dt><dd id="joined">Jan 2024</dd></div></dl>
+    <h2>Code</h2><dl><div class="stat"><dt>Languages</dt><dd id="languages">Python · C++ · HTML</dd></div></dl>
+  </div>
+</div>
+<div class="actions">
+  <select id="theme" aria-label="Theme"><option value="">System theme</option><option value="light">Light</option><option value="dark">Dark</option></select>
+  <button id="refresh" type="button">Refresh stats</button>
+  <a href="https://github.com/Jintao-Zhu">GitHub profile ↗</a>
+  <output id="status" aria-live="polite"></output>
+</div>
+</main>
+<script>
+const theme = document.getElementById("theme");
+const refresh = document.getElementById("refresh");
+const statusLine = document.getElementById("status");
+const api = "https://api.github.com/users/Jintao-Zhu";
+const formatter = new Intl.NumberFormat("en");
+const joinedFormatter = new Intl.DateTimeFormat("en", {
+  month: "short",
+  year: "numeric",
+  timeZone: "UTC"
+});
 
-    const canvas = document.getElementById("sculpture");
-    const context = canvas.getContext("2d");
-    const reset = document.getElementById("reset");
-    const motion = document.getElementById("motion");
-    const preference = matchMedia("(prefers-reduced-motion: reduce)");
-    const model = buildRobot();
-    const layers = Array.from({ length: 20 }, () => []);
-    const dots = model.map(([x, y, z, channel, light], index) => ({
-      x, y, z, light, color: channels[channel], size: .77 + (index % 11) * .046
-    }));
-    const stars = Array.from({ length: 172 }, (_, i) => [
-      ((i * 977 + 17) % 1009) / 1009,
-      ((i * 613 + 89) % 1021) / 1021,
-      ((i * 29 + 3) % 97) / 97
-    ]);
+theme.addEventListener("change", () => {
+  if (theme.value) document.documentElement.dataset.theme = theme.value;
+  else delete document.documentElement.dataset.theme;
+});
 
-    const defaultView = { yaw: -.32, pitch: .07 };
-    let yaw = defaultView.yaw;
-    let pitch = defaultView.pitch;
-    let idle = !preference.matches;
-    let drag = null;
-    let pulse = null;
-    let frame = null;
-    let idleStart = performance.now();
-    let width = 1;
-    let height = 1;
-    let density = 1;
-    const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+async function publicData(url) {
+  const response = await fetch(url, { headers: { Accept: "application/vnd.github+json" } });
+  if (!response.ok) throw Error("GitHub returned " + response.status);
+  return response.json();
+}
 
-    function draw(now) {
-      frame = null;
-      if (pulse && now > pulse.start + pulse.duration) pulse = null;
-      const drift = idle && !drag ? Math.sin((now - idleStart) / 2250) * .105 : 0;
-      const yawAngle = yaw + drift;
-      const cosYaw = Math.cos(yawAngle);
-      const sinYaw = Math.sin(yawAngle);
-      const cosPitch = Math.cos(pitch);
-      const sinPitch = Math.sin(pitch);
-      const zoom = Math.min(width * .41, height * .361, 238);
-      const cx = width * .5;
-      const cy = height * .492;
-      context.setTransform(density, 0, 0, density, 0, 0);
-      context.clearRect(0, 0, width, height);
+async function repositoryStars() {
+  let stars = 0;
+  for (let page = 1; ; page++) {
+    const repos = await publicData(api + "/repos?type=owner&per_page=100&page=" + page);
+    stars += repos.reduce((sum, repo) => sum + repo.stargazers_count, 0);
+    if (repos.length < 100) return stars;
+  }
+}
 
-      context.fillStyle = "#a5c9dd";
-      for (const [x, y, strength] of stars) {
-        context.globalAlpha = .035 + strength * .12;
-        const size = .55 + .65 * strength;
-        context.fillRect(x * width, y * height, size, size);
-      }
+refresh.addEventListener("click", async () => {
+  refresh.disabled = true;
+  statusLine.textContent = "Refreshing…";
+  try {
+    const [user, stars] = await Promise.all([publicData(api), repositoryStars()]);
+    const values = {
+      repos: formatter.format(user.public_repos),
+      followers: formatter.format(user.followers),
+      following: formatter.format(user.following),
+      stars: formatter.format(stars),
+      joined: joinedFormatter.format(Date.parse(user.created_at))
+    };
+    for (const [id, value] of Object.entries(values)) document.getElementById(id).textContent = value;
+    statusLine.textContent = "Updated";
+  } catch {
+    statusLine.textContent = "GitHub is unavailable. Showing the last published stats.";
+  } finally {
+    refresh.disabled = false;
+  }
+});
 
-      context.globalAlpha = .45;
-      context.fillStyle = "#080b0e";
-      context.beginPath();
-      context.ellipse(cx, cy + zoom * 1.22, zoom * .96, zoom * .105, 0, 0, 2 * Math.PI);
-      context.fill();
-
-      for (const layer of layers) layer.length = 0;
-      for (const dot of dots) {
-        const rx = dot.x * cosYaw - dot.z * sinYaw;
-        const rz = dot.x * sinYaw + dot.z * cosYaw;
-        const ry = dot.y * cosPitch - rz * sinPitch;
-        const depth = dot.y * sinPitch + rz * cosPitch;
-        const perspective = 5.5 / (5.5 - depth);
-        dot.depth = clamp((depth + 1.55) / 3.1, 0, 1);
-        dot.sx = cx + rx * perspective * zoom;
-        dot.sy = cy - ry * perspective * zoom;
-        dot.radius = dot.size * perspective * clamp(zoom / 125, .75, 1.55);
-        layers[Math.min(layers.length - 1, Math.floor(dot.depth * layers.length))].push(dot);
-      }
-
-      const pulseAge = pulse ? clamp((now - pulse.start) / pulse.duration, 0, 1) : 1;
-      const radius = pulse?.stationary ? 0 : pulseAge * Math.hypot(width, height) * .59;
-      for (const layer of layers) {
-        for (const dot of layer) {
-          const glow = pulse
-            ? Math.max(0, 1 - Math.abs(Math.hypot(dot.sx - pulse.x, dot.sy - pulse.y) - radius) / 44) * (1 - pulseAge)
-            : 0;
-          context.fillStyle = glow > .22 ? "#c7f1ff" : dot.color;
-          context.globalAlpha = clamp((.13 + dot.light * .79) * (.18 + dot.depth * .97) + glow * .6, 0, 1);
-          const size = dot.radius * (1 + glow * .82);
-          context.fillRect(dot.sx - size / 2, dot.sy - size / 2, size, size);
-        }
-      }
-      if (pulse && !pulse.stationary) {
-        context.globalAlpha = (1 - pulseAge) * .22;
-        context.strokeStyle = "#a7e9ff";
-        context.lineWidth = 1;
-        context.beginPath();
-        context.arc(pulse.x, pulse.y, radius, 0, 2 * Math.PI);
-        context.stroke();
-      }
-      context.globalAlpha = 1;
-      if (idle || pulse) requestDraw();
-    }
-
-    function requestDraw() {
-      if (frame === null) frame = requestAnimationFrame(draw);
-    }
-
-    function resize() {
-      width = Math.max(1, canvas.clientWidth);
-      height = Math.max(1, canvas.clientHeight);
-      density = Math.min(devicePixelRatio || 1, 2);
-      canvas.width = Math.round(width * density);
-      canvas.height = Math.round(height * density);
-      requestDraw();
-    }
-
-    function beginPulse(x, y) {
-      const stationary = preference.matches;
-      pulse = { x, y, start: performance.now(), duration: stationary ? 180 : 1150, stationary };
-      requestDraw();
-    }
-
-    function updateMotionButton() {
-      const label = idle ? "Pause idle motion" : "Play idle motion";
-      motion.setAttribute("aria-label", label);
-      motion.title = label;
-      motion.textContent = idle ? "Ⅱ" : "▷";
-      motion.disabled = preference.matches;
-    }
-
-    function setIdle(value) {
-      if (idle && !drag && !value) {
-        yaw += Math.sin((performance.now() - idleStart) / 2250) * .105;
-      }
-      idle = value;
-      idleStart = performance.now();
-      updateMotionButton();
-      requestDraw();
-    }
-
-    canvas.addEventListener("pointerdown", event => {
-      if (drag || event.button !== 0) return;
-      if (idle) yaw += Math.sin((performance.now() - idleStart) / 2250) * .105;
-      drag = { id: event.pointerId, x: event.clientX, y: event.clientY, yaw, pitch, moved: false };
-      canvas.setPointerCapture(event.pointerId);
-      requestDraw();
-    });
-    canvas.addEventListener("pointermove", event => {
-      if (event.pointerId !== drag?.id) return;
-      const x = event.clientX - drag.x;
-      const y = event.clientY - drag.y;
-      if (!drag.moved && Math.abs(x) + Math.abs(y) < 4) return;
-      drag.moved = true;
-      yaw = drag.yaw + x * .011;
-      pitch = clamp(drag.pitch - y * .009, -.95, .95);
-      requestDraw();
-    });
-    canvas.addEventListener("pointerup", event => {
-      if (event.pointerId !== drag?.id) return;
-      if (!drag.moved) {
-        const box = canvas.getBoundingClientRect();
-        beginPulse(event.clientX - box.left, event.clientY - box.top);
-      }
-      drag = null;
-      idleStart = performance.now();
-      requestDraw();
-    });
-    canvas.addEventListener("lostpointercapture", () => {
-      if (!drag) return;
-      drag = null;
-      idleStart = performance.now();
-      requestDraw();
-    });
-
-    canvas.addEventListener("keydown", event => {
-      const keys = { ArrowLeft: [-.15, 0], ArrowRight: [.15, 0], ArrowUp: [0, .13], ArrowDown: [0, -.13] };
-      if (event.code === "Space") {
-        event.preventDefault();
-        beginPulse(width / 2, height / 2);
-      } else if (keys[event.key]) {
-        event.preventDefault();
-        yaw += keys[event.key][0];
-        pitch = clamp(pitch + keys[event.key][1], -.95, .95);
-        requestDraw();
-      }
-    });
-    reset.addEventListener("click", () => {
-      yaw = defaultView.yaw;
-      pitch = defaultView.pitch;
-      pulse = null;
-      idleStart = performance.now();
-      requestDraw();
-    });
-    motion.addEventListener("click", () => setIdle(!idle));
-    preference.addEventListener("change", event => setIdle(!event.matches));
-    new ResizeObserver(resize).observe(canvas);
-    updateMotionButton();
-    resize();
-  </script>
-</body>
-</html>
+</script>
+</body></html>
