@@ -1,5 +1,8 @@
 <p align="center">
   <a href="https://jintao-zhu.github.io/Jintao-Zhu/">
-    <img src="./robot-cover.svg" width="100%" alt="Animated ice-blue robot sculpture. Open the interactive 3D view." />
+    <picture>
+      <source media="(max-width: 620px)" srcset="https://raw.githubusercontent.com/Jintao-Zhu/Jintao-Zhu/main/terminal-avatar-mobile.svg" />
+      <img src="./terminal-avatar.svg" width="100%" alt="ASCII profile portrait and public GitHub stats. Open the terminal card." />
+    </picture>
   </a>
 </p>
