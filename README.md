@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./profile.svg" width="100%" alt="Jintao Zhu · Soochow University. An ice-blue robot point cloud decorates the cover." />
+  <img src="./personal-cover.svg" width="100%" alt="Jintao Zhu · Soochow University. An ice-blue robot point cloud decorates the cover." />
 </p>
 
 <p align="center">
