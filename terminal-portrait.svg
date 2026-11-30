@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="930" height="431" viewBox="0 0 930 431" role="img" aria-labelledby="title desc">
+<title id="title">ASCII avatar and public GitHub stats</title>
+<desc id="desc">Terminal-style card with an ASCII portrait, public repository statistics and languages.</desc>
+<style>
+  :root{--panel:#f2f5f8;--border:#d9e1e9;--ink:#263441;--portrait:#2d3b49;--label:#8e3b24;--value:#194975;--muted:#50677a;--line:#a0b1c3;--cursor:#256a83}
+  .night{display:none}
+  @media (prefers-color-scheme:dark){
+    :root{--panel:#131b23;--border:#303d49;--ink:#dce8f2;--portrait:#bed5e3;--label:#f1a68b;--value:#a8d9ff;--muted:#a2b5c6;--line:#556b7f;--cursor:#88d1e8}
+    .day{display:none}
+    .night{display:inline}
+  }
+  .caret{animation:blink 1.3s step-end infinite}
+  @keyframes blink{50%{opacity:.22}}
+  @media (prefers-reduced-motion:reduce){.caret{animation:none}}
+</style>
+<rect x=".5" y=".5" width="929" height="430" rx="12" fill="var(--panel)" stroke="var(--border)"/>
+<g font-family="ui-monospace,SFMono-Regular,Consolas,Liberation Mono,monospace" font-size="11.85" fill="var(--portrait)" xml:space="preserve" aria-hidden="true">
+<g class="day">
+<text x="28.00" y="38.00" textLength="367.2" lengthAdjust="spacingAndGlyphs">ic+cC1CCL=80@G=:ccii;+++====+;;;c;c7ccIG%%%%%G%G</text>
+<text x="28.00" y="48.80" textLength="367.2" lengthAdjust="spacingAndGlyphs">+cCIIIC7c%@@G:,=icc====::=cccc+===;;===777iic===</text>
+<text x="28.00" y="59.60" textLength="367.2" lengthAdjust="spacingAndGlyphs">7IIIIC7C=8@0=,:=i;====::==:,:=====:,:::::::::,,c</text>
+<text x="28.00" y="70.40" textLength="367.2" lengthAdjust="spacingAndGlyphs">IIIC777ic@@G-,==c=:=:,,,,=cc=,,,,,,::::::::,,cG8</text>
+<text x="28.00" y="81.20" textLength="367.2" lengthAdjust="spacingAndGlyphs">GGI%IICiC8@8-,+=:,,,,,=ic=-,,,,,,,,::::,,,,=G888</text>
+<text x="28.00" y="92.00" textLength="367.2" lengthAdjust="spacingAndGlyphs">%%%%CI%Ci88G:,:,,,,=i7=----,,,,,,,,,,,,-,=G088GG</text>
+<text x="28.00" y="102.80" textLength="367.2" lengthAdjust="spacingAndGlyphs">%%%G8IiCiI%IG8G=-=7c:-------------,---,c8@088GGG</text>
+<text x="28.00" y="113.60" textLength="367.2" lengthAdjust="spacingAndGlyphs">GGGG%c7G8I%G8808CC,----------------,=iG@@M@88GGG</text>
+<text x="28.00" y="124.40" textLength="367.2" lengthAdjust="spacingAndGlyphs">8GGG=iCC%8CI%88@@M@8GCc:-------,=i*%G888@M@8GGGG</text>
+<text x="28.00" y="135.20" textLength="367.2" lengthAdjust="spacingAndGlyphs">888G=iICCG8CiCG8@@@@@MMM@@0800@@@0GIIGGGG@@08GG%</text>
+<text x="28.00" y="146.00" textLength="367.2" lengthAdjust="spacingAndGlyphs">8888ciIII%GG=:%G0@000@@@@00@@00808GIIG888@@08GG%</text>
+<text x="28.00" y="156.80" textLength="367.2" lengthAdjust="spacingAndGlyphs">8800CLIII%G8II80@0000@0@8i880II8%%G%I%@@8@G88G%%</text>
+<text x="28.00" y="167.60" textLength="367.2" lengthAdjust="spacingAndGlyphs">880@%iI%II88%800@0080000LiGGG7%I7II7iiIG8M8G%G%G</text>
+<text x="28.00" y="178.40" textLength="367.2" lengthAdjust="spacingAndGlyphs">#0#@8II%%I88@@88@0080000=I7CCi%CiiiiiiiCC@@GGGGG</text>
+<text x="28.00" y="189.20" textLength="367.2" lengthAdjust="spacingAndGlyphs">##80@8GG%%8@@@G8@00800087ccCLCCLii7Cc=,:c8@88888</text>
+<text x="28.00" y="200.00" textLength="367.2" lengthAdjust="spacingAndGlyphs">###0@@88GG0@@@%8M008@000C;+7ciiciCL==1c=c%@88888</text>
+<text x="28.00" y="210.80" textLength="367.2" lengthAdjust="spacingAndGlyphs">###8@@@088@@@0G@@008@000cc=C=ci=c7CCCciCc%@00000</text>
+<text x="28.00" y="221.60" textLength="367.2" lengthAdjust="spacingAndGlyphs">##000@G@00@8008M@000@0@0L=:C==i:,,::,,=c:8M@@8GC</text>
+<text x="28.00" y="232.40" textLength="367.2" lengthAdjust="spacingAndGlyphs">000000@@@@@000@@@000@0@@C::icci:,,--:;c==@8c---,</text>
+<text x="28.00" y="243.20" textLength="367.2" lengthAdjust="spacingAndGlyphs">000000@@@@@@8@@@@00@@00@G::c+ic=ci%8008C8@%=--==</text>
+<text x="28.00" y="254.00" textLength="367.2" lengthAdjust="spacingAndGlyphs">000000000@@@@8@@0@8@0@0@8====c+;7I%%ICCL@GCiic,,</text>
+<text x="28.00" y="264.80" textLength="367.2" lengthAdjust="spacingAndGlyphs">0000000000@@@00@0@00@@@0@I==+c==:,:i%G%C@@8ICLc=</text>
+<text x="28.00" y="275.60" textLength="367.2" lengthAdjust="spacingAndGlyphs">0000000000@@@@0000@0@0@0@@%c==::::=;cc:@MMM@@@@8</text>
+<text x="28.00" y="286.40" textLength="367.2" lengthAdjust="spacingAndGlyphs">00000000000@0@0080@00@@@0@@Gc,,,:,,,,,cMMMMMMMMM</text>
+<text x="28.00" y="297.20" textLength="367.2" lengthAdjust="spacingAndGlyphs">00000000000@@@0@@88@@00@0@@@8L:,,,,::,GMM@MMM@MM</text>
+<text x="28.00" y="308.00" textLength="367.2" lengthAdjust="spacingAndGlyphs">00000000@000@0@0@@080@@0@0@@@@8Cccccc%@MMMMM@@@@</text>
+<text x="28.00" y="318.80" textLength="367.2" lengthAdjust="spacingAndGlyphs">0000000@@0@0@@0@@@@0880000@@@@@@0880@MM@MMMMMM@@</text>
+<text x="28.00" y="329.60" textLength="367.2" lengthAdjust="spacingAndGlyphs">00000000000@0@00@@@@@00880@@@@08800@@MM@888800@@</text>
+<text x="28.00" y="340.40" textLength="367.2" lengthAdjust="spacingAndGlyphs">000000000@@@@0@0@@@@@@0@@880@@@8G800@@@M@8888880</text>
+<text x="28.00" y="351.20" textLength="367.2" lengthAdjust="spacingAndGlyphs">000000000@@@@@000@@@@@@@@@@888080008@@0@@@@8G%%%</text>
+<text x="28.00" y="362.00" textLength="367.2" lengthAdjust="spacingAndGlyphs">000000000@@@@@@@000@@@@0@0@@@088880000000GC%8800</text>
+<text x="28.00" y="372.80" textLength="367.2" lengthAdjust="spacingAndGlyphs">000000@00@@@@@MM@000@@@@@00@@@@@880@@@@@88Cc=::=</text>
+<text x="28.00" y="383.60" textLength="367.2" lengthAdjust="spacingAndGlyphs">0000000000@@@@@MM@0000@@@@@@@@@@@@888@M@@@08GGCi</text>
+<text x="28.00" y="394.40" textLength="367.2" lengthAdjust="spacingAndGlyphs">0000000000@M@@@@@M@@0@@@@@@@@@@@@@@@@880@@@@MMMM</text>
+</g>
+<g class="night">
+<text x="28.00" y="38.00" textLength="367.2" lengthAdjust="spacingAndGlyphs">8808GGGG80c:-i0@8888000000000000008G08GCIIIIIIIC</text>
+<text x="28.00" y="48.80" textLength="367.2" lengthAdjust="spacingAndGlyphs">08GGGGG88C,,i@@@8880000@@08880000000000GGG888800</text>
+<text x="28.00" y="59.60" textLength="367.2" lengthAdjust="spacingAndGlyphs">8%GGGG8G0=,:0@@0800@00@@00@@@0000@@@@@@@@@@@@@@8</text>
+<text x="28.00" y="70.40" textLength="367.2" lengthAdjust="spacingAndGlyphs">GGGG88888,-i@@0080@0@@@@@0880@@@@@@@@@@@@@@@@8Cc</text>
+<text x="28.00" y="81.20" textLength="367.2" lengthAdjust="spacingAndGlyphs">CC%C%%G8G=-=M@00@@@@@@0880M@@@@@@@@@@@@@@@@8Ccii</text>
+<text x="28.00" y="92.00" textLength="367.2" lengthAdjust="spacingAndGlyphs">%%%IG%IG8L;c@@@@@@@08G8@MMM@@@@@@@@@@@@M@8C=ci7C</text>
+<text x="28.00" y="102.80" textLength="367.2" lengthAdjust="spacingAndGlyphs">IIICi%G%8%%%C=70M0G8@MMMMMMMMMMMMMMMMM@8c-:cL7C1</text>
+<text x="28.00" y="113.60" textLength="367.2" lengthAdjust="spacingAndGlyphs">CCC7C88C=%%Ccc:cG%@MMMMMMMMMMMMMMMM@0G7,-.,cLCCI</text>
+<text x="28.00" y="124.40" textLength="367.2" lengthAdjust="spacingAndGlyphs">iCCL08GGCc%%%Lc:-.-=7%80@MMMMMM@08%ICLic,--i7CCI</text>
+<text x="28.00" y="135.20" textLength="367.2" lengthAdjust="spacingAndGlyphs">cii708GGGCcG8GI=,-,,--..--:==:---=C%%CCCC,-=7III</text>
+<text x="28.00" y="146.00" textLength="367.2" lengthAdjust="spacingAndGlyphs">cccc88GG%Ii10@CL:,===----==--:,==iI%%Cc=c--=cCII</text>
+<text x="28.00" y="156.80" textLength="367.2" lengthAdjust="spacingAndGlyphs">cc==G8%%%%7iG%c=,:===,=,c8c==GGc%II%%I--L-iciCII</text>
+<text x="28.00" y="167.60" textLength="367.2" lengthAdjust="spacingAndGlyphs">cc+,I8%%%%icIc=:-==c:==:88CCC8C%8%%888%Cc.cCICIC</text>
+<text x="28.00" y="178.40" textLength="367.2" lengthAdjust="spacingAndGlyphs">;++,=%%I%%i=-,=c-==;:==:0%GG%8%%8888888GG--7CCCC</text>
+<text x="28.00" y="189.20" textLength="367.2" lengthAdjust="spacingAndGlyphs">+;c:,cICI%c,-,7c-==c:===G88G8GG888GG8@@@0c-iiiii</text>
+<text x="28.00" y="200.00" textLength="367.2" lengthAdjust="spacingAndGlyphs">+;c=-,+c7I=---1c-==;:===%00G88888G800%808L-+cccc</text>
+<text x="28.00" y="210.80" textLength="367.2" lengthAdjust="spacingAndGlyphs">++;;--,=ci,,-:I--==c,=:=880G008088GGG0GG0L-::=::</text>
+<text x="28.00" y="221.60" textLength="367.2" lengthAdjust="spacingAndGlyphs">;+++=-i:==:i:=+--=:=,=,=8@@G008@@@@@@@08@=.--=i*</text>
+<text x="28.00" y="232.40" textLength="367.2" lengthAdjust="spacingAndGlyphs">+====:,-,:-==:---===-=,,G@@8008@@@M@@0808.=8@MM@</text>
+<text x="28.00" y="243.20" textLength="367.2" lengthAdjust="spacingAndGlyphs">+====:,,:,--c----==:,::-I@@808808GC=::=%c,I0M@00</text>
+<text x="28.00" y="254.00" textLength="367.2" lengthAdjust="spacingAndGlyphs">+===::::::-,:=,,:,+,:-:-=0000800G%%%%%%8-1GG88@@</text>
+<text x="28.00" y="264.80" textLength="367.2" lengthAdjust="spacingAndGlyphs">====::::::-,-==:=,:=:-,:-%000800@@@8%C%%--=C%%80</text>
+<text x="28.00" y="275.60" textLength="367.2" lengthAdjust="spacingAndGlyphs">====::::::,,,,===:,=::-=-:%800@@@@@000@:...----=</text>
+<text x="28.00" y="286.40" textLength="367.2" lengthAdjust="spacingAndGlyphs">====:::::::,:,::+=,::,,-:--I8@@@@@@@@@8.........</text>
+<text x="28.00" y="297.20" textLength="367.2" lengthAdjust="spacingAndGlyphs">====:::::::,,,:,,c=-,::-=,--=G@@@@@@@@L.--.-----</text>
+<text x="28.00" y="308.00" textLength="367.2" lengthAdjust="spacingAndGlyphs">====::::,:::-:,:-,=c:,,=,=----c%88880C-.-..-----</text>
+<text x="28.00" y="318.80" textLength="367.2" lengthAdjust="spacingAndGlyphs">====:::,,:,:,,::,-,:=c=:=:,-----=ic=-..-.....---</text>
+<text x="28.00" y="329.60" textLength="367.2" lengthAdjust="spacingAndGlyphs">=====::::::,:,::,-,,::=cc=:,--=c=:=---.-=+c=,,--</text>
+<text x="28.00" y="340.40" textLength="367.2" lengthAdjust="spacingAndGlyphs">=====::::,,,-:,=,,-,,,:,-cc=,--=7c=:,--.-=c;cc==</text>
+<text x="28.00" y="351.20" textLength="367.2" lengthAdjust="spacingAndGlyphs">=====::::,,,--:::,,-,,,,,,,=i=:c=:=+,,:---:ciCII</text>
+<text x="28.00" y="362.00" textLength="367.2" lengthAdjust="spacingAndGlyphs">======:::,,,,--::=:,-,,:::,,,=ci===:=====7%Lc=::</text>
+<text x="28.00" y="372.80" textLength="367.2" lengthAdjust="spacingAndGlyphs">====::,,:,,,----,:::,--,,:::,,,:c=,-,,,:=cG80@@0</text>
+<text x="28.00" y="383.60" textLength="367.2" lengthAdjust="spacingAndGlyphs">==::::,:::,,------::::,-,,,,,:,,,,=c=-----:c77%G</text>
+<text x="28.00" y="394.40" textLength="367.2" lengthAdjust="spacingAndGlyphs">::::::::::,--------,:,,,,,,,,,,,,,,,,===----....</text>
+</g>
+</g><g font-family="ui-monospace,SFMono-Regular,Consolas,Liberation Mono,monospace" font-size="16" xml:space="preserve">
+<text x="426" y="91" fill="var(--ink)" font-size="20" font-weight="600">$ gh profile</text>
+<rect class="caret" x="577" y="77" width="8" height="17" rx="1" fill="var(--cursor)"/>
+<text x="426" y="133" fill="var(--muted)">Public stats</text>
+<path d="M 556.68 128 H 898" stroke="var(--line)" opacity=".62"/>
+<text x="426" y="167" fill="var(--label)">Public repos</text>
+<path d="M 554.68 163 H 874.36" stroke="var(--line)" opacity=".8" stroke-dasharray="1 7" stroke-linecap="round"/>
+<text x="898" y="167" text-anchor="end" fill="var(--value)">5</text>
+<text x="426" y="192" fill="var(--label)">Stars earned</text>
+<path d="M 554.68 188 H 874.36" stroke="var(--line)" opacity=".8" stroke-dasharray="1 7" stroke-linecap="round"/>
+<text x="898" y="192" text-anchor="end" fill="var(--value)">2</text>
+<text x="426" y="217" fill="var(--label)">Followers</text>
+<path d="M 525.76 213 H 874.36" stroke="var(--line)" opacity=".8" stroke-dasharray="1 7" stroke-linecap="round"/>
+<text x="898" y="217" text-anchor="end" fill="var(--value)">5</text>
+<text x="426" y="242" fill="var(--label)">Following</text>
+<path d="M 525.76 238 H 874.36" stroke="var(--line)" opacity=".8" stroke-dasharray="1 7" stroke-linecap="round"/>
+<text x="898" y="242" text-anchor="end" fill="var(--value)">4</text>
+<text x="426" y="267" fill="var(--label)">Joined</text>
+<path d="M 496.84 263 H 806.88" stroke="var(--line)" opacity=".8" stroke-dasharray="1 7" stroke-linecap="round"/>
+<text x="898" y="267" text-anchor="end" fill="var(--value)">Jan 2024</text>
+<text x="426" y="314" fill="var(--muted)">Code</text>
+<path d="M 479.56 309 H 898" stroke="var(--line)" opacity=".62"/>
+<text x="426" y="348" fill="var(--label)">Languages</text>
+<path d="M 525.76 344 H 700.84" stroke="var(--line)" opacity=".8" stroke-dasharray="1 7" stroke-linecap="round"/>
+<text x="898" y="348" text-anchor="end" fill="var(--value)">Python · C++ · HTML</text>
+</g></svg>
