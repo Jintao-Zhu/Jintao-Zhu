@@ -13,8 +13,9 @@
 body{min-height:100svh;margin:0;display:grid;place-items:center;padding:20px;background:var(--outer);color:var(--ink)}
 main{width:min(100%,930px)}
 .card{display:grid;grid-template-columns:minmax(370px,.84fr) minmax(0,1fr);align-items:center;gap:22px;padding:24px 30px 24px 25px;border:1px solid var(--border);border-radius:12px;background:var(--panel)}
-.portrait{justify-self:center;color:var(--portrait)}
+.portrait{position:relative;justify-self:center;color:var(--portrait)}
 pre{margin:0;font:11.85px/10.8px ui-monospace,SFMono-Regular,Consolas,Liberation Mono,monospace;letter-spacing:.52px}
+.edge-cell{position:absolute;left:calc(var(--column) * 100% / 48);top:calc(var(--row) * 100% / 34);width:calc(100% / 48);height:calc(100% / 34);background:var(--panel);opacity:var(--fade);pointer-events:none}
 .night{display:none}
 :root[data-theme="dark"] .day{display:none}
 :root[data-theme="dark"] .night{display:block}
@@ -75,16 +76,16 @@ GGGG%c7G8I%G8808CC,----------------,=iG@@M@88GGG
 ##000@G@00@8008M@000@0@0L=:C==i:,,::,,=c:8M@@8GC
 000000@@@@@000@@@000@0@@C::icci:,,--:;c==@8c---,
 000000@@@@@@8@@@@00@@00@G::c+ic=ci%8008C8@%=--==
-000000000@@@@8@@0@8@0@0@8====c+;7I%%ICCL@GCiic. 
-0000000000@@@00@0@00@@@0@I==+c==:,:i%G%C@@8IC:. 
-0000000000@@@@0000@0@0@0@@%c==::::=;cc:@MMM@@.  
-00000000000@0@0080@00@@@0@@Gc,,,:,,,,,cMMMMMM   
-00000000000@@@0@@88@@00@0@@@8L:,,,,::,GMM@MMM:  
-00000000@000@0@0@@080@@0@0@@@@8Cccccc%@MMMMM@.  
-0000000@@0@0@@0@@@@0880000@@@@@@0880@MM@MMMMMM  
-00000000000@0@00@@@@@00880@@@@08800@@MM@888800. 
-000000000@@@@0@0@@@@@@0@@880@@@8G800@@@M@888888 
-000000000@@@@@000@@@@@@@@@@888080008@@0@@@@8G%% 
+000000000@@@@8@@0@8@0@0@8====c+;7I%%ICCL@GCiic,,
+0000000000@@@00@0@00@@@0@I==+c==:,:i%G%C@@8ICLc=
+0000000000@@@@0000@0@0@0@@%c==::::=;cc:@MMM@@@@8
+00000000000@0@0080@00@@@0@@Gc,,,:,,,,,cMMMMMMMMM
+00000000000@@@0@@88@@00@0@@@8L:,,,,::,GMM@MMM@MM
+00000000@000@0@0@@080@@0@0@@@@8Cccccc%@MMMMM@@@@
+0000000@@0@0@@0@@@@0880000@@@@@@0880@MM@MMMMMM@@
+00000000000@0@00@@@@@00880@@@@08800@@MM@888800@@
+000000000@@@@0@0@@@@@@0@@880@@@8G800@@@M@8888880
+000000000@@@@@000@@@@@@@@@@888080008@@0@@@@8G%%%
 000000000@@@@@@@000@@@@0@0@@@088880000000GC%8800
 000000@00@@@@@MM@000@@@@@00@@@@@880@@@@@88Cc=::=
 0000000000@@@@@MM@0000@@@@@@@@@@@@888@M@@@08GGCi
@@ -109,20 +110,30 @@ cc+,I8%%%%icIc=:-==c:==:88CCC8C%8%%888%Cc.cCICIC
 ;+++=-i:==:i:=+--=:=,=,=8@@G008@@@@@@@08@=.--=i*
 +====:,-,:-==:---===-=,,G@@8008@@@M@@0808.=8@MM@
 +====:,,:,--c----==:,::-I@@808808GC=::=%c,I0M@00
-+===::::::-,:=,,:,+,:-:-=0000800G%%%%%%8-1GG88. 
-====::::::-,-==:=,:=:-,:-%000800@@@8%C%%--=C%:. 
-====::::::,,,,===:,=::-=-:%800@@@@@000@:...--.  
-====:::::::,:,::+=,::,,-:--I8@@@@@@@@@8......   
-====:::::::,,,:,,c=-,::-=,--=G@@@@@@@@L.--.--:  
-====::::,:::-:,:-,=c:,,=,=----c%88880C-.-..--.  
-====:::,,:,:,,::,-,:=c=:=:,-----=ic=-..-.....-  
-=====::::::,:,::,-,,::=cc=:,--=c=:=---.-=+c=,,. 
-=====::::,,,-:,=,,-,,,:,-cc=,--=7c=:,--.-=c;cc= 
-=====::::,,,--:::,,-,,,,,,,=i=:c=:=+,,:---:ciCI 
++===::::::-,:=,,:,+,:-:-=0000800G%%%%%%8-1GG88@@
+====::::::-,-==:=,:=:-,:-%000800@@@8%C%%--=C%%80
+====::::::,,,,===:,=::-=-:%800@@@@@000@:...----=
+====:::::::,:,::+=,::,,-:--I8@@@@@@@@@8.........
+====:::::::,,,:,,c=-,::-=,--=G@@@@@@@@L.--.-----
+====::::,:::-:,:-,=c:,,=,=----c%88880C-.-..-----
+====:::,,:,:,,::,-,:=c=:=:,-----=ic=-..-.....---
+=====::::::,:,::,-,,::=cc=:,--=c=:=---.-=+c=,,--
+=====::::,,,-:,=,,-,,,:,-cc=,--=7c=:,--.-=c;cc==
+=====::::,,,--:::,,-,,,,,,,=i=:c=:=+,,:---:ciCII
 ======:::,,,,--::=:,-,,:::,,,=ci===:=====7%Lc=::
 ====::,,:,,,----,:::,--,,:::,,,:c=,-,,,:=cG80@@0
 ==::::,:::,,------::::,-,,,,,:,,,,=c=-----:c77%G
 ::::::::::,--------,:,,,,,,,,,,,,,,,,===----....</pre>
+    <span class="edge-cell" aria-hidden="true" style="--column:47;--row:17;--fade:0.3"></span>
+<span class="edge-cell" aria-hidden="true" style="--column:47;--row:18;--fade:0.7"></span>
+<span class="edge-cell" aria-hidden="true" style="--column:46;--row:19;--fade:0.32"></span>
+<span class="edge-cell" aria-hidden="true" style="--column:47;--row:19;--fade:0.94"></span>
+<span class="edge-cell" aria-hidden="true" style="--column:46;--row:20;--fade:0.54"></span>
+<span class="edge-cell" aria-hidden="true" style="--column:47;--row:20;--fade:0.94"></span>
+<span class="edge-cell" aria-hidden="true" style="--column:46;--row:21;--fade:0.24"></span>
+<span class="edge-cell" aria-hidden="true" style="--column:47;--row:21;--fade:0.86"></span>
+<span class="edge-cell" aria-hidden="true" style="--column:47;--row:22;--fade:0.62"></span>
+<span class="edge-cell" aria-hidden="true" style="--column:47;--row:23;--fade:0.24"></span>
   </div>
   <div class="panel">
     <h1>$ gh profile<span class="caret" aria-hidden="true"></span></h1>
