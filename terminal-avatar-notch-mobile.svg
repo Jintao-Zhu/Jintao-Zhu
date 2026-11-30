@@ -88,16 +88,15 @@
 <text x="46.40" y="383.40" textLength="367.2" lengthAdjust="spacingAndGlyphs">::::::::::,--------,:,,,,,,,,,,,,,,,,===----....</text>
 </g>
 </g><g fill="var(--panel)" aria-hidden="true">
-<rect x="405.95" y="201.60" width="8.25" height="10.80" opacity="0.30"/>
-<rect x="405.95" y="212.40" width="8.25" height="10.80" opacity="0.70"/>
-<rect x="398.30" y="223.20" width="7.65" height="10.80" opacity="0.32"/>
-<rect x="405.95" y="223.20" width="8.25" height="10.80" opacity="0.94"/>
-<rect x="398.30" y="234.00" width="7.65" height="10.80" opacity="0.54"/>
-<rect x="405.95" y="234.00" width="8.25" height="10.80" opacity="0.94"/>
-<rect x="398.30" y="244.80" width="7.65" height="10.80" opacity="0.24"/>
-<rect x="405.95" y="244.80" width="8.25" height="10.80" opacity="0.86"/>
-<rect x="405.95" y="255.60" width="8.25" height="10.80" opacity="0.62"/>
-<rect x="405.95" y="266.40" width="8.25" height="10.80" opacity="0.24"/>
+<rect x="405.95" y="201.60" width="8.25" height="10.80"/>
+<rect x="398.30" y="212.40" width="15.90" height="10.80"/>
+<rect x="405.95" y="223.20" width="8.25" height="10.80"/>
+<rect x="390.65" y="234.00" width="23.55" height="10.80"/>
+<rect x="398.30" y="244.80" width="15.90" height="10.80"/>
+<rect x="405.95" y="255.60" width="8.25" height="10.80"/>
+<rect x="405.95" y="277.20" width="8.25" height="10.80"/>
+<rect x="398.30" y="288.00" width="15.90" height="10.80"/>
+<rect x="405.95" y="298.80" width="8.25" height="10.80"/>
 </g><g font-family="ui-monospace,SFMono-Regular,Consolas,Liberation Mono,monospace" font-size="16" xml:space="preserve">
 <text x="26" y="431" fill="var(--ink)" font-size="20" font-weight="600">$ gh profile</text>
 <rect class="caret" x="177" y="417" width="8" height="17" rx="1" fill="var(--cursor)"/>
