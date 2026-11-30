@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b0e">
+  <title>Robot sculpture</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      color: #e6edef;
+      background: #080b0e;
+      font-family: system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main {
+      display: grid;
+      grid-template-rows: minmax(0, 1fr) auto;
+      min-height: 360px;
+      height: 100svh;
+      background: radial-gradient(ellipse at 49% 44%, #18232a 0%, #0c1217 53%, #080b0e 86%);
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      touch-action: none;
+      cursor: grab;
+    }
+    canvas:active { cursor: grabbing; }
+    :focus-visible { outline: 2px solid #a0e0f7; outline-offset: -4px; }
+    footer {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      padding: 0 16px max(24px, env(safe-area-inset-bottom));
+    }
+    footer p { margin: 0; color: #aab8be; font-size: 13px; }
+    .actions { display: flex; gap: 8px; }
+    button {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: 1px solid #36434a;
+      border-radius: 50%;
+      background: #131b20;
+      color: #d7e2e8;
+      font: 19px/1 system-ui, sans-serif;
+      cursor: pointer;
+    }
+    button:hover { background: #233039; }
+    button:disabled { opacity: .5; cursor: default; }
+    @media (max-width: 420px) {
+      footer { padding-bottom: max(16px, env(safe-area-inset-bottom)); }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <canvas id="sculpture" tabindex="0" role="img" aria-label="Interactive robot point-cloud sculpture" aria-describedby="help"></canvas>
+    <footer>
+      <p id="help">Drag or use arrow keys to orbit · Tap or press space to pulse</p>
+      <div class="actions">
+        <button id="reset" type="button" aria-label="Reset view" title="Reset view">↺</button>
+        <button id="motion" type="button" aria-label="Pause idle motion" title="Pause idle motion">Ⅱ</button>
+      </div>
+    </footer>
+  </main>
+  <script type="module">
+    import { buildRobot, channels } from "./robot-model.js";
+
+    const canvas = document.getElementById("sculpture");
+    const context = canvas.getContext("2d");
+    const reset = document.getElementById("reset");
+    const motion = document.getElementById("motion");
+    const preference = matchMedia("(prefers-reduced-motion: reduce)");
+    const model = buildRobot();
+    const layers = Array.from({ length: 20 }, () => []);
+    const dots = model.map(([x, y, z, channel, light], index) => ({
+      x, y, z, light, color: channels[channel], size: .77 + (index % 11) * .046
+    }));
+    const stars = Array.from({ length: 172 }, (_, i) => [
+      ((i * 977 + 17) % 1009) / 1009,
+      ((i * 613 + 89) % 1021) / 1021,
+      ((i * 29 + 3) % 97) / 97
+    ]);
+
+    const defaultView = { yaw: -.32, pitch: .07 };
+    let yaw = defaultView.yaw;
+    let pitch = defaultView.pitch;
+    let idle = !preference.matches;
+    let drag = null;
+    let pulse = null;
+    let frame = null;
+    let idleStart = performance.now();
+    let width = 1;
+    let height = 1;
+    let density = 1;
+    const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+
+    function draw(now) {
+      frame = null;
+      if (pulse && now > pulse.start + pulse.duration) pulse = null;
+      const drift = idle && !drag ? Math.sin((now - idleStart) / 2250) * .105 : 0;
+      const yawAngle = yaw + drift;
+      const cosYaw = Math.cos(yawAngle);
+      const sinYaw = Math.sin(yawAngle);
+      const cosPitch = Math.cos(pitch);
+      const sinPitch = Math.sin(pitch);
+      const zoom = Math.min(width * .41, height * .361, 238);
+      const cx = width * .5;
+      const cy = height * .492;
+      context.setTransform(density, 0, 0, density, 0, 0);
+      context.clearRect(0, 0, width, height);
+
+      context.fillStyle = "#a5c9dd";
+      for (const [x, y, strength] of stars) {
+        context.globalAlpha = .035 + strength * .12;
+        const size = .55 + .65 * strength;
+        context.fillRect(x * width, y * height, size, size);
+      }
+
+      context.globalAlpha = .45;
+      context.fillStyle = "#080b0e";
+      context.beginPath();
+      context.ellipse(cx, cy + zoom * 1.22, zoom * .96, zoom * .105, 0, 0, 2 * Math.PI);
+      context.fill();
+
+      for (const layer of layers) layer.length = 0;
+      for (const dot of dots) {
+        const rx = dot.x * cosYaw - dot.z * sinYaw;
+        const rz = dot.x * sinYaw + dot.z * cosYaw;
+        const ry = dot.y * cosPitch - rz * sinPitch;
+        const depth = dot.y * sinPitch + rz * cosPitch;
+        const perspective = 5.5 / (5.5 - depth);
+        dot.depth = clamp((depth + 1.55) / 3.1, 0, 1);
+        dot.sx = cx + rx * perspective * zoom;
+        dot.sy = cy - ry * perspective * zoom;
+        dot.radius = dot.size * perspective * clamp(zoom / 125, .75, 1.55);
+        layers[Math.min(layers.length - 1, Math.floor(dot.depth * layers.length))].push(dot);
+      }
+
+      const pulseAge = pulse ? clamp((now - pulse.start) / pulse.duration, 0, 1) : 1;
+      const radius = pulse?.stationary ? 0 : pulseAge * Math.hypot(width, height) * .59;
+      for (const layer of layers) {
+        for (const dot of layer) {
+          const glow = pulse
+            ? Math.max(0, 1 - Math.abs(Math.hypot(dot.sx - pulse.x, dot.sy - pulse.y) - radius) / 44) * (1 - pulseAge)
+            : 0;
+          context.fillStyle = glow > .22 ? "#c7f1ff" : dot.color;
+          context.globalAlpha = clamp((.13 + dot.light * .79) * (.18 + dot.depth * .97) + glow * .6, 0, 1);
+          const size = dot.radius * (1 + glow * .82);
+          context.fillRect(dot.sx - size / 2, dot.sy - size / 2, size, size);
+        }
+      }
+      if (pulse && !pulse.stationary) {
+        context.globalAlpha = (1 - pulseAge) * .22;
+        context.strokeStyle = "#a7e9ff";
+        context.lineWidth = 1;
+        context.beginPath();
+        context.arc(pulse.x, pulse.y, radius, 0, 2 * Math.PI);
+        context.stroke();
+      }
+      context.globalAlpha = 1;
+      if (idle || pulse) requestDraw();
+    }
+
+    function requestDraw() {
+      if (frame === null) frame = requestAnimationFrame(draw);
+    }
+
+    function resize() {
+      width = Math.max(1, canvas.clientWidth);
+      height = Math.max(1, canvas.clientHeight);
+      density = Math.min(devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * density);
+      canvas.height = Math.round(height * density);
+      requestDraw();
+    }
+
+    function beginPulse(x, y) {
+      const stationary = preference.matches;
+      pulse = { x, y, start: performance.now(), duration: stationary ? 180 : 1150, stationary };
+      requestDraw();
+    }
+
+    function updateMotionButton() {
+      const label = idle ? "Pause idle motion" : "Play idle motion";
+      motion.setAttribute("aria-label", label);
+      motion.title = label;
+      motion.textContent = idle ? "Ⅱ" : "▷";
+      motion.disabled = preference.matches;
+    }
+
+    function setIdle(value) {
+      if (idle && !drag && !value) {
+        yaw += Math.sin((performance.now() - idleStart) / 2250) * .105;
+      }
+      idle = value;
+      idleStart = performance.now();
+      updateMotionButton();
+      requestDraw();
+    }
+
+    canvas.addEventListener("pointerdown", event => {
+      if (drag || event.button !== 0) return;
+      if (idle) yaw += Math.sin((performance.now() - idleStart) / 2250) * .105;
+      drag = { id: event.pointerId, x: event.clientX, y: event.clientY, yaw, pitch, moved: false };
+      canvas.setPointerCapture(event.pointerId);
+      requestDraw();
+    });
+    canvas.addEventListener("pointermove", event => {
+      if (event.pointerId !== drag?.id) return;
+      const x = event.clientX - drag.x;
+      const y = event.clientY - drag.y;
+      if (!drag.moved && Math.abs(x) + Math.abs(y) < 4) return;
+      drag.moved = true;
+      yaw = drag.yaw + x * .011;
+      pitch = clamp(drag.pitch - y * .009, -.95, .95);
+      requestDraw();
+    });
+    canvas.addEventListener("pointerup", event => {
+      if (event.pointerId !== drag?.id) return;
+      if (!drag.moved) {
+        const box = canvas.getBoundingClientRect();
+        beginPulse(event.clientX - box.left, event.clientY - box.top);
+      }
+      drag = null;
+      idleStart = performance.now();
+      requestDraw();
+    });
+    canvas.addEventListener("lostpointercapture", () => {
+      if (!drag) return;
+      drag = null;
+      idleStart = performance.now();
+      requestDraw();
+    });
+
+    canvas.addEventListener("keydown", event => {
+      const keys = { ArrowLeft: [-.15, 0], ArrowRight: [.15, 0], ArrowUp: [0, .13], ArrowDown: [0, -.13] };
+      if (event.code === "Space") {
+        event.preventDefault();
+        beginPulse(width / 2, height / 2);
+      } else if (keys[event.key]) {
+        event.preventDefault();
+        yaw += keys[event.key][0];
+        pitch = clamp(pitch + keys[event.key][1], -.95, .95);
+        requestDraw();
+      }
+    });
+    reset.addEventListener("click", () => {
+      yaw = defaultView.yaw;
+      pitch = defaultView.pitch;
+      pulse = null;
+      idleStart = performance.now();
+      requestDraw();
+    });
+    motion.addEventListener("click", () => setIdle(!idle));
+    preference.addEventListener("change", event => setIdle(!event.matches));
+    new ResizeObserver(resize).observe(canvas);
+    updateMotionButton();
+    resize();
+  </script>
+</body>
+</html>
